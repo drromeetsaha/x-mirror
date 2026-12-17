@@ -10,7 +10,7 @@
   },
   "token_checked": "2026-12-17",
   "started_at": "2026-10-25T07:23:00Z",
-  "since_id": "2133208001825939821",
+  "since_id": "2133365125239455923",
   "recap": {
     "week": "2026-W50",
     "done": {
@@ -19,5 +19,18 @@
     },
     "tries": 0,
     "finished": true
+  },
+  "queue": {
+    "2026-12-17-support-resistance": {
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122148766065358916",
+        "instagram": "https://www.instagram.com/p/DhB83H5pOlZ/"
+      },
+      "attempts": 0,
+      "errors": [],
+      "updated": "2026-12-17T01:02:00+00:00",
+      "posted_ist": "2026-12-17T06:32+05:30"
+    }
   }
 }

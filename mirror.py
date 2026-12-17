@@ -11,6 +11,9 @@ Environment:
   THREADS_USER_ID, THREADS_TOKEN   Threads account; Threads is skipped without them
   DRY_RUN=1        read from X but print what would be posted; save nothing
   TEST_POST_ID=id  mirror this one post now, ignoring state
+  QUEUE=1          with DRY_RUN: preview the due content-queue items (QUEUE.md)
+
+Each run also publishes due items from queue/ (see queue_post.py, QUEUE.md).
 """
 
 import hashlib
@@ -1140,6 +1143,11 @@ def main():
         print("Dry run: previewing this week's recap. Nothing is posted.")
         sys.exit(weekly_recap(state, cfg, "preview"))
 
+    if DRY_RUN and os.environ.get("QUEUE"):
+        import queue_post  # the content queue (QUEUE.md); imported here, it imports mirror
+        print("Dry run: previewing due queue items. Nothing is posted.")
+        sys.exit(queue_post.run(state, cfg))
+
     if DRY_RUN and not os.environ.get("TEST_POST_ID"):
         sys.exit(1 if preview_latest(state, cfg) else 0)
 
@@ -1194,6 +1202,16 @@ def main():
             print("  giving up on {} after {} attempts".format(pid, MAX_ATTEMPTS))
             state["failed"] = (state["failed"] + [entry])[-20:]
             del state["pending"][pid]
+        save_state(state)
+
+    if not meta_blocked:
+        import queue_post
+        try:
+            failures += queue_post.run(state, cfg)
+        except Exception as e:  # a queue bug must never stop the mirror
+            print("Queue: FAILED: {}".format(e))
+            traceback.print_exc()
+            failures += 1
         save_state(state)
 
     week = recap_week(cfg)

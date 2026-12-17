@@ -419,4 +419,165 @@ assert "".join(m["text"] for m in made).count("Q2 FY27") == 1
 print("ok  Threads: chart image, long text as a reply chain, off without a token")
 del os.environ["THREADS_TOKEN"], os.environ["THREADS_USER_ID"]
 
+# 20. Content queue (queue_post.py): due items go out once, in order, one a run.
+import json
+import shutil
+import queue_post
+mirror.graph = fake_graph
+qdir = os.path.join(tmp, "queue")
+pngs = []
+for i, colour in enumerate(("navy", "teal")):
+    pngs.append(os.path.join(tmp, "slide{}.png".format(i)))
+    Image.new("RGB", (1080, 1350), colour).save(pngs[-1])
+mp4 = os.path.join(tmp, "lesson.mp4")
+shutil.copy(reel, mp4)  # the Facebook card Reel from test 16 (10-90 s)
+
+
+def queue_item(slug, files, **spec):
+    d = os.path.join(qdir, slug)
+    os.makedirs(d, exist_ok=True)
+    for name, src in files.items():
+        shutil.copy(src, os.path.join(d, name))
+    spec.setdefault("files", list(files))
+    with open(os.path.join(d, "post.json"), "w") as f:
+        json.dump(spec, f)
+
+
+EDU = "What is a support zone? 3 ways traders read it on a chart. Save this for later."
+queue_item("2026-12-18-support-zones", {"1.png": pngs[0], "2.png": pngs[1]},
+           type="carousel", caption=EDU, publish_at="2026-12-18 19:00")
+queue_item("2026-12-18-rsi-reel", {"rsi.mp4": mp4}, type="reel", trial=True,
+           caption="RSI in 60 seconds #rsi", publish_at="2026-12-18 19:10")
+queue_item("2026-12-18-later", {"1.png": pngs[0], "2.png": pngs[1]},
+           type="carousel", caption=EDU, publish_at="2026-12-18 21:00",
+           platforms=["facebook"])
+queue_item("2026-12-18-call", {"1.png": pngs[0], "2.png": pngs[1]},
+           type="carousel", caption="Nifty target 26000, stop loss 25500",
+           publish_at="2026-12-18 18:00")
+queue_item("2026-12-18-one-image", {"1.png": pngs[0]}, type="carousel",
+           caption=EDU, publish_at="2026-12-18 18:00")
+queue_item("2026-12-15-old", {"1.png": pngs[0], "2.png": pngs[1]}, type="carousel",
+           caption=EDU, publish_at="2026-12-15 10:00")
+cfg = mirror.load_json(mirror.CONFIG_PATH, {})
+mirror.now_utc = lambda: datetime(2026, 12, 18, 14, 0, tzinfo=timezone.utc)  # 19:30 IST
+qstate = {"user": {"id": "42", "name": "Test User", "username": "testuser"}}
+before, uploads[:] = len(meta_calls), []
+assert queue_post.run(qstate, cfg, qdir) == 0
+q, calls = qstate["queue"], meta_calls[before:]
+first = q["2026-12-18-support-zones"]
+assert first["status"] == "posted", first
+assert first["done"]["facebook"].startswith("https://www.facebook.com/")
+assert first["done"]["instagram"]  # the permalink (or media id) is kept
+assert q["2026-12-18-rsi-reel"]["status"] == "pending", "one item a run"
+assert "2026-12-18-later" not in q or q["2026-12-18-later"]["status"] == "pending"
+assert q["2026-12-18-call"]["status"] == "refused"
+assert "target" in q["2026-12-18-call"]["errors"][-1] and "stop-loss" in q["2026-12-18-call"]["errors"][-1]
+assert q["2026-12-18-one-image"]["status"] == "invalid"
+assert q["2026-12-15-old"]["status"] == "expired" and not q["2026-12-15-old"]["done"]
+carousel = [c[2] for c in calls if c[2].get("media_type") == "CAROUSEL"]
+assert len(carousel) == 1 and len(carousel[0]["children"].split(",")) == 2
+assert carousel[0]["caption"].startswith(EDU) and DISCLAIMER in carousel[0]["caption"]
+assert "Send this to a trader friend" in carousel[0]["caption"]
+feed = [c[2] for c in calls if c[1] == "PAGE/feed"]
+assert len(feed) == 1 and "attached_media[1]" in feed[0] and feed[0]["message"].startswith(EDU)
+assert not any("26000" in str(c) for c in calls), "refused caption never sent"
+print("ok  queue: due carousel posted to FB + IG once; call/target caption refused; "
+      "bad and stale items skipped")
+
+# The next run posts the Reel (a trial Reel on Instagram), and only the Reel.
+before = len(meta_calls)
+assert queue_post.run(qstate, cfg, qdir) == 0
+calls = meta_calls[before:]
+assert q["2026-12-18-rsi-reel"]["status"] == "posted"
+assert q["2026-12-18-rsi-reel"]["done"]["facebook"].startswith("https://www.facebook.com/reel/")
+ig_reel = [c[2] for c in calls if c[2].get("media_type") == "REELS"][0]
+assert json.loads(ig_reel["trial_params"]) == {"graduation_strategy": "SS_PERFORMANCE"}
+assert [u[0] for u in uploads] == ["video-upload", "ig-api-upload"]
+assert not any(c[2].get("media_type") == "CAROUSEL" for c in calls), "carousel not re-posted"
+before = len(meta_calls)
+assert queue_post.run(qstate, cfg, qdir) == 0 and len(meta_calls) == before
+print("ok  queue: Reel posted next run (trial Reel on IG); nothing ever re-posted")
+
+# A trial Reel Instagram refuses goes out as a normal Reel.
+def no_trial(method, path, data=None, files=None, params=None):
+    if (data or {}).get("trial_params"):
+        raise RuntimeError("Meta API 400 on IG/media: trial reels are not available")
+    return fake_graph(method, path, data, files, params)
+mirror.graph = no_trial
+item = [i for i in queue_post.load_items(qdir) if i["slug"] == "2026-12-18-rsi-reel"][0]
+assert queue_post.ig_reel(item, "c", cfg)["id"]
+mirror.graph = fake_graph
+print("ok  queue: refused trial Reel falls back to a normal Reel")
+
+# Paused: nothing goes out even when due; unpaused, the later item goes out.
+mirror.now_utc = lambda: datetime(2026, 12, 18, 16, 0, tzinfo=timezone.utc)  # 21:30 IST
+before = len(meta_calls)
+assert queue_post.run(qstate, dict(cfg, queue_paused=True), qdir) == 0
+assert len(meta_calls) == before
+assert queue_post.run(qstate, cfg, qdir) == 0
+assert q["2026-12-18-later"]["status"] == "posted" and list(q["2026-12-18-later"]["done"]) == ["facebook"]
+assert not any(c[1].startswith("IG/") and c[1] != "IG/content_publishing_limit"
+               for c in meta_calls[before:]), "facebook-only item stays off Instagram"
+print("ok  queue: queue_paused stops it; platforms respected")
+
+# Daily cap: with 3 posted today and a cap of 3, a due item waits.
+queue_item("2026-12-18-extra", {"1.png": pngs[0], "2.png": pngs[1]}, type="carousel",
+           caption=EDU, publish_at="2026-12-18 21:00")
+before = len(meta_calls)
+assert queue_post.run(qstate, dict(cfg, queue_max_per_day=3), qdir) == 0
+assert len(meta_calls) == before and q["2026-12-18-extra"]["status"] == "pending"
+print("ok  queue: daily cap holds a due item back")
+
+# Instagram failing: Facebook goes out once; after 3 failed runs it is marked
+# failed and the run reports it (GitHub emails).
+mirror.graph = ig_down
+results = [queue_post.run(qstate, cfg, qdir) for _ in range(3)]
+extra = q["2026-12-18-extra"]
+assert results == [0, 0, 1] and extra["status"] == "failed" and extra["attempts"] == 3
+fb_posts = [c for c in meta_calls if c[1] == "PAGE/feed"
+            and c[2]["message"].startswith(EDU)]
+assert len(fb_posts) == 3, "support-zones, later, extra: one Facebook post each"
+assert queue_post.run(qstate, cfg, qdir) == 0
+print("ok  queue: failing Instagram retried 3 times, Facebook never repeated, then failed")
+
+# Meta blocking the token: the item waits, attempts unused.
+queue_item("2026-12-18-blocked", {"1.png": pngs[0], "2.png": pngs[1]}, type="carousel",
+           caption=EDU, publish_at="2026-12-18 21:00")
+mirror.graph = blocked_graph
+assert queue_post.run(qstate, cfg, qdir) == 0
+assert q["2026-12-18-blocked"]["status"] == "pending" and q["2026-12-18-blocked"]["attempts"] == 0
+mirror.graph = fake_graph
+print("ok  queue: Meta token block leaves the item waiting")
+
+# A refused item that is edited is checked again (and may then go out).
+with open(os.path.join(qdir, "2026-12-18-call", "post.json"), "w") as f:
+    json.dump({"type": "carousel", "files": ["1.png", "2.png"], "publish_at": "2026-12-18 18:00",
+               "caption": "How traders mark support and resistance"}, f)
+shutil.rmtree(os.path.join(qdir, "2026-12-18-blocked"))
+assert queue_post.run(qstate, cfg, qdir) == 0
+assert q["2026-12-18-call"]["status"] == "posted"
+print("ok  queue: an edited refused item is checked again")
+
+# Guard: calls, targets, stop-loss, results and payment links refused;
+# ordinary teaching words pass.
+bad = ["BUY Reliance", "Buy above 2450", "sell on rise", "Target 1: 120", "Tgt hit",
+       "SL 98", "stop-loss trail", "Our win rate is high", "Accuracy 90%",
+       "Returns of 40% in a month", "Profit booked today", "P&L screenshot",
+       "Join https://t.me/x", "Pay via UPI", "cosmofeed.com/vig/1", "#a #b #c #d #e #f"]
+good = ["How buyers and sellers create a support zone",
+        "Price returns to the 200 DMA often", "RSI above 70: what it means",
+        "Volume profile basics, part 2 of 5", "Save this and share it with a trader friend"]
+cfg = mirror.load_json(mirror.CONFIG_PATH, {})
+assert all(queue_post.check_guard(c, cfg) for c in bad), \
+    [c for c in bad if not queue_post.check_guard(c, cfg)]
+assert not any(queue_post.check_guard(c, cfg) for c in good), \
+    [(c, queue_post.check_guard(c, cfg)) for c in good if queue_post.check_guard(c, cfg)]
+assert queue_post.check(qdir) == 1, "the one-image item is still not OK"
+print("ok  queue guard: {} bad captions refused, {} teaching captions pass".format(
+    len(bad), len(good)))
+
+# The workflow's own queue folder is checked as it stands.
+assert queue_post.check() == 0, "queue/ in the repo has a problem (see above)"
+print("ok  repo queue/ passes the check")
+
 print("ALL TESTS PASSED")

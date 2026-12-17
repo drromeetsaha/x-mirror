@@ -49,6 +49,11 @@
     "min_charts": 3
   },
   "ig_trial_reels": "",
+  "queue_paused": false,
+  "queue_max_per_run": 1,
+  "queue_max_per_day": 4,
+  "queue_max_late_hours": 48,
+  "queue_trial_reels": "",
   "card_footer": "The ChartRoom",
   "card_theme": "dark",
   "skip_link_match": [

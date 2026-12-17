@@ -13,6 +13,10 @@ on:
         description: "With dry run: preview this week's recap instead"
         type: boolean
         default: false
+      queue:
+        description: "With dry run: preview due content-queue items instead"
+        type: boolean
+        default: false
       test_post_id:
         description: "Mirror this one X post ID now (for testing)"
         required: false
@@ -70,6 +74,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
           TEST_POST_ID: ${{ inputs.test_post_id }}
           RECAP: ${{ inputs.recap && '1' || '' }}
+          QUEUE: ${{ inputs.queue && '1' || '' }}
 
       - name: Keep dry-run previews (cards, framed charts, Reels)
         if: always() && inputs.dry_run

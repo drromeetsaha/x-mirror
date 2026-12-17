@@ -58,7 +58,7 @@ workflow as a backup, but it proved unreliable.
 
 ## Running it by hand
 
-Go to **Actions → Mirror X posts → Run workflow**. Two options:
+Go to **Actions → Mirror X posts → Run workflow**. Options:
 
 - **Dry run:** reads from X and shows what would be posted, without posting
   anything.
@@ -91,6 +91,16 @@ mirror. It then comments the result on the issue and closes it.
   workflow** (`file_id`, `caption`, `platforms`, `dry_run`).
 - **Status (16 Nov 2026):** built, not yet seen running; the first dry run is
   the 17 Nov send. Unverified: Instagram accepting a 2-minute square Reel.
+
+## Content queue (Facebook and Instagram only, never X)
+
+Each 10-minute run also publishes due educational posts from `queue/` (a
+carousel of 2-10 images or one MP4 Reel per folder), once each, with links and
+errors kept in `state.json` under `"queue"`. Captions with calls, targets,
+stop-loss, results or Telegram/payment links are refused (images are not
+checked). `"queue_paused": true` in `config.json` stops it. Format, limits and
+the check command: [QUEUE.md](QUEUE.md). Preview: run the workflow with
+**dry_run** and **queue** ticked.
 
 ## Ads report
 

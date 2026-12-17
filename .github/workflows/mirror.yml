@@ -40,6 +40,14 @@ jobs:
           # latest commit: fresh state.json even if the run waited in the queue.
           ref: ${{ github.ref_name }}
 
+      - name: Get Echo's queue
+        uses: actions/checkout@v4
+        continue-on-error: true  # must never stop the mirror
+        with:
+          repository: drromeetsaha/social-queue
+          path: echo-queue
+          persist-credentials: false
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

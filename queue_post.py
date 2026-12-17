@@ -25,6 +25,8 @@ from PIL import Image
 import mirror as m
 
 QUEUE_DIR = os.path.join(m.HERE, "queue")
+# Echo's own repo (drromeetsaha/social-queue), checked out by the workflow.
+ECHO_DIR = os.path.join(m.HERE, "echo-queue", "queue")
 SLUG_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]*$")
 IMAGE_EXT = (".jpg", ".jpeg", ".png")
 PLATFORM_NAMES = ("facebook", "instagram")
@@ -90,15 +92,22 @@ def spec_hash(folder):
     return h.hexdigest()[:12]
 
 
+def has_symlink(folder):
+    """Links could point outside the folder, so such items are ignored."""
+    return os.path.islink(folder) or any(
+        os.path.islink(os.path.join(folder, n)) for n in os.listdir(folder))
+
+
 def load_items(queue_dir=None):
-    queue_dir = queue_dir or QUEUE_DIR
-    if not os.path.isdir(queue_dir):
+    if queue_dir is None:
+        return load_items(QUEUE_DIR) + load_items(ECHO_DIR)
+    if not os.path.isdir(queue_dir) or os.path.islink(queue_dir):
         return []
     items = []
     for slug in sorted(os.listdir(queue_dir)):
         folder = os.path.join(queue_dir, slug)
         path = os.path.join(folder, "post.json")
-        if not os.path.isfile(path):
+        if not os.path.isfile(path) or has_symlink(folder):
             continue
         item = {"slug": slug, "dir": folder, "hash": spec_hash(folder)}
         try:

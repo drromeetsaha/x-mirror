@@ -44,10 +44,15 @@
       "posted_ist": "2026-12-17T20:03+05:30"
     },
     "2026-12-18-trend-structure-reel": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/reel/1583177516901602",
+        "instagram": "https://www.instagram.com/reel/DhEvfGYPeYT/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-18T03:03:06+00:00",
+      "posted_ist": "2026-12-18T08:33+05:30"
     },
     "2026-12-18-base-before-breakout": {
       "status": "pending",

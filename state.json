@@ -78,6 +78,18 @@
       "done": {},
       "attempts": 0,
       "errors": []
+    },
+    "2026-12-21-ma-context-reel": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2026-12-21-pullback-depth": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
     }
   }
 }

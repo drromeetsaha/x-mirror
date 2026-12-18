@@ -55,10 +55,15 @@
       "posted_ist": "2026-12-18T08:33+05:30"
     },
     "2026-12-18-base-before-breakout": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122149083339358916",
+        "instagram": "https://www.instagram.com/p/DhF-Z-JjL6U/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-18T14:32:23+00:00",
+      "posted_ist": "2026-12-18T20:02+05:30"
     },
     "2026-12-19-range-tightening": {
       "status": "pending",

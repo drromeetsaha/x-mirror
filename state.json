@@ -66,10 +66,15 @@
       "posted_ist": "2026-12-18T20:02+05:30"
     },
     "2026-12-19-range-tightening": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/reel/1218324940521355",
+        "instagram": "https://www.instagram.com/reel/DhHUL-jx4mg/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-19T03:02:16+00:00",
+      "posted_ist": "2026-12-19T08:32+05:30"
     },
     "2026-12-19-breakout-checks": {
       "status": "pending",

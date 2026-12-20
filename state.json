@@ -122,6 +122,18 @@
       "done": {},
       "attempts": 0,
       "errors": []
+    },
+    "2026-12-23-chart-scale-reel": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2026-12-23-expiry-timing": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
     }
   }
 }

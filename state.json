@@ -162,10 +162,15 @@
       "posted_ist": "2026-12-20T13:33+05:30"
     },
     "2026-12-21-market-vs-limit": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122149619559358916",
+        "instagram": "https://www.instagram.com/p/DhNAN39DP4s/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-21T08:02:52+00:00",
+      "posted_ist": "2026-12-21T13:32+05:30"
     },
     "2026-12-22-oi-vs-volume": {
       "status": "pending",

@@ -132,10 +132,15 @@
       "posted_ist": "2026-12-21T20:03+05:30"
     },
     "2026-12-22-gaps-explained-reel": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/reel/1469671251816875",
+        "instagram": "https://www.instagram.com/reel/DhPCl1mNGpF/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-22T03:02:28+00:00",
+      "posted_ist": "2026-12-22T08:32+05:30"
     },
     "2026-12-22-inside-bars": {
       "status": "pending",

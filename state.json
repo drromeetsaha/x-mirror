@@ -206,6 +206,24 @@
       "done": {},
       "attempts": 0,
       "errors": []
+    },
+    "2026-12-25-risk-sizing-reel": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2026-12-25-bollinger-width": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2026-12-25-rsi-reading": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
     }
   }
 }

@@ -204,10 +204,15 @@
       "posted_ist": "2026-12-22T13:33+05:30"
     },
     "2026-12-23-calls-and-puts": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122150006931358916",
+        "instagram": "https://www.instagram.com/p/DhSJ2tflu6m/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-23T08:03:18+00:00",
+      "posted_ist": "2026-12-23T13:33+05:30"
     },
     "2026-12-24-relative-strength-reel": {
       "status": "pending",

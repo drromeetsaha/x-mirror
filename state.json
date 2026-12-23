@@ -165,10 +165,15 @@
       "posted_ist": "2026-12-23T08:32+05:30"
     },
     "2026-12-23-expiry-timing": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122150074455358916",
+        "instagram": "https://www.instagram.com/p/DhS2ZwdDMsO/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-23T14:32:35+00:00",
+      "posted_ist": "2026-12-23T20:02+05:30"
     },
     "2026-12-20-candle-parts": {
       "status": "posted",

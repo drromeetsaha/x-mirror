@@ -239,6 +239,24 @@
       "done": {},
       "attempts": 0,
       "errors": []
+    },
+    "2026-12-26-trade-journaling-reel": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2026-12-26-atr-range": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2026-12-26-options-moneyness": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
     }
   }
 }

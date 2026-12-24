@@ -242,10 +242,15 @@
       "posted_ist": "2026-12-24T13:33+05:30"
     },
     "2026-12-24-heikin-ashi": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122150263929358916",
+        "instagram": "https://www.instagram.com/p/DhVbN-8FY3e/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-24T14:32:44+00:00",
+      "posted_ist": "2026-12-24T20:02+05:30"
     },
     "2026-12-25-risk-sizing-reel": {
       "status": "pending",

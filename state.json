@@ -231,10 +231,15 @@
       "posted_ist": "2026-12-24T08:32+05:30"
     },
     "2026-12-24-doji-shapes": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122150205327358916",
+        "instagram": "https://www.instagram.com/p/DhUupUCjIcY/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-24T08:03:20+00:00",
+      "posted_ist": "2026-12-24T13:33+05:30"
     },
     "2026-12-24-heikin-ashi": {
       "status": "pending",

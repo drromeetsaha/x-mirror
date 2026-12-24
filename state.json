@@ -272,6 +272,24 @@
       "done": {},
       "attempts": 0,
       "errors": []
+    },
+    "2026-12-27-overtrading-loop-reel": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2026-12-27-option-premium-parts": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2026-12-27-split-and-bonus-adjustments": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
     }
   }
 }

@@ -220,10 +220,15 @@
       "posted_ist": "2026-12-23T13:33+05:30"
     },
     "2026-12-24-relative-strength-reel": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/reel/2103798946939738",
+        "instagram": "https://www.instagram.com/reel/DhUMMR9A_Hv/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-24T03:02:34+00:00",
+      "posted_ist": "2026-12-24T08:32+05:30"
     },
     "2026-12-24-doji-shapes": {
       "status": "pending",

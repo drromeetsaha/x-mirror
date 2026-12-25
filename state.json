@@ -264,10 +264,15 @@
       "posted_ist": "2026-12-25T08:32+05:30"
     },
     "2026-12-25-bollinger-width": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122150389893358916",
+        "instagram": "https://www.instagram.com/p/DhXTr2MnvKX/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-25T08:05:28+00:00",
+      "posted_ist": "2026-12-25T13:35+05:30"
     },
     "2026-12-25-rsi-reading": {
       "status": "pending",

@@ -305,6 +305,24 @@
       "done": {},
       "attempts": 0,
       "errors": []
+    },
+    "2026-12-28-session-volume-rhythm-reel": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2026-12-28-futures-vs-options": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2026-12-28-option-greeks": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
     }
   }
 }

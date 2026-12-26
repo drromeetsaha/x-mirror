@@ -344,6 +344,18 @@
       "done": {},
       "attempts": 0,
       "errors": []
+    },
+    "2026-12-29-engulfing-candles": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2026-12-29-vwap-basics": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
     }
   }
 }

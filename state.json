@@ -338,6 +338,12 @@
       "done": {},
       "attempts": 0,
       "errors": []
+    },
+    "2026-12-29-liquidity-spread-reel": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
     }
   }
 }

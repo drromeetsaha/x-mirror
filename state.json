@@ -308,10 +308,15 @@
       "posted_ist": "2026-12-26T13:33+05:30"
     },
     "2026-12-26-options-moneyness": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122150613261358916",
+        "instagram": "https://www.instagram.com/p/Dhakx_JD1GO/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-26T14:32:36+00:00",
+      "posted_ist": "2026-12-26T20:02+05:30"
     },
     "2026-12-27-overtrading-loop-reel": {
       "status": "pending",

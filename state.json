@@ -6,7 +6,7 @@
     "name": "Dr. Romeet Saha",
     "username": "DrRomeetSaha",
     "avatar": "https://pbs.twimg.com/profile_images/2059597086358990848/PsiEKD2i_400x400.jpg",
-    "checked": "2026-12-20T07:51:36.351501+00:00"
+    "checked": "2026-12-27T08:01:50.266309+00:00"
   },
   "token_checked": "2026-12-27",
   "started_at": "2026-10-25T07:23:00Z",
@@ -330,10 +330,15 @@
       "posted_ist": "2026-12-27T08:32+05:30"
     },
     "2026-12-27-option-premium-parts": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122150740965358916",
+        "instagram": "https://www.instagram.com/p/DhcdDENoFSj/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-27T08:03:28+00:00",
+      "posted_ist": "2026-12-27T13:33+05:30"
     },
     "2026-12-27-split-and-bonus-adjustments": {
       "status": "pending",

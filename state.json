@@ -371,6 +371,24 @@
       "done": {},
       "attempts": 0,
       "errors": []
+    },
+    "2026-12-30-averaging-vs-pyramiding-reel": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2026-12-30-macd-parts": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2026-12-30-fibonacci-ruler": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
     }
   }
 }

@@ -341,10 +341,15 @@
       "posted_ist": "2026-12-27T13:33+05:30"
     },
     "2026-12-27-split-and-bonus-adjustments": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122150799189358916",
+        "instagram": "https://www.instagram.com/p/DhdJkjGGohv/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-27T14:32:28+00:00",
+      "posted_ist": "2026-12-27T20:02+05:30"
     },
     "2026-12-28-session-volume-rhythm-reel": {
       "status": "pending",

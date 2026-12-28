@@ -10,7 +10,7 @@
   },
   "token_checked": "2026-12-28",
   "started_at": "2026-10-25T07:23:00Z",
-  "since_id": "2137549132252184891",
+  "since_id": "2137555283182538888",
   "recap": {
     "week": "2026-W52",
     "done": {
@@ -374,10 +374,15 @@
       "posted_ist": "2026-12-28T13:32+05:30"
     },
     "2026-12-28-option-greeks": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122150985627358916",
+        "instagram": "https://www.instagram.com/p/DhfuhtvpKZe/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-28T14:33:52+00:00",
+      "posted_ist": "2026-12-28T20:03+05:30"
     },
     "2026-12-29-liquidity-spread-reel": {
       "status": "pending",

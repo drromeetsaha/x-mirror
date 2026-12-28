@@ -352,10 +352,15 @@
       "posted_ist": "2026-12-27T20:02+05:30"
     },
     "2026-12-28-session-volume-rhythm-reel": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/reel/2635676353527120",
+        "instagram": "https://www.instagram.com/reel/DhefX2yx6uN/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-28T03:02:35+00:00",
+      "posted_ist": "2026-12-28T08:32+05:30"
     },
     "2026-12-28-futures-vs-options": {
       "status": "pending",

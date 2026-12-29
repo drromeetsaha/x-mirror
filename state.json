@@ -408,9 +408,14 @@
     },
     "2026-12-29-vwap-basics": {
       "status": "pending",
-      "done": {},
-      "attempts": 0,
-      "errors": []
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122151158571358916"
+      },
+      "attempts": 1,
+      "errors": [
+        "instagram: Meta API 500 on 17841475622662431/media_publish: An unexpected error has occurred. Please retry your request later."
+      ],
+      "updated": "2026-12-29T14:33:14+00:00"
     },
     "2026-12-30-averaging-vs-pyramiding-reel": {
       "status": "pending",

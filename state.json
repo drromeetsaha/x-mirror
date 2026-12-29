@@ -407,15 +407,17 @@
       "posted_ist": "2026-12-29T13:32+05:30"
     },
     "2026-12-29-vwap-basics": {
-      "status": "pending",
+      "status": "posted",
       "done": {
-        "facebook": "https://www.facebook.com/1199609839893751_122151158571358916"
+        "facebook": "https://www.facebook.com/1199609839893751_122151158571358916",
+        "instagram": "https://www.instagram.com/p/DhiUQFAj5nQ/"
       },
       "attempts": 1,
       "errors": [
         "instagram: Meta API 500 on 17841475622662431/media_publish: An unexpected error has occurred. Please retry your request later."
       ],
-      "updated": "2026-12-29T14:33:14+00:00"
+      "updated": "2026-12-29T14:42:01+00:00",
+      "posted_ist": "2026-12-29T20:12+05:30"
     },
     "2026-12-30-averaging-vs-pyramiding-reel": {
       "status": "pending",

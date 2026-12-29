@@ -396,10 +396,15 @@
       "posted_ist": "2026-12-29T08:32+05:30"
     },
     "2026-12-29-engulfing-candles": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122151105963358916",
+        "instagram": "https://www.instagram.com/p/DhhmjQSD89o/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-29T08:02:40+00:00",
+      "posted_ist": "2026-12-29T13:32+05:30"
     },
     "2026-12-29-vwap-basics": {
       "status": "pending",

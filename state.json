@@ -385,10 +385,15 @@
       "posted_ist": "2026-12-28T20:03+05:30"
     },
     "2026-12-29-liquidity-spread-reel": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/reel/1222599210427882",
+        "instagram": "https://www.instagram.com/reel/DhhEKyUsASK/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-29T03:02:34+00:00",
+      "posted_ist": "2026-12-29T08:32+05:30"
     },
     "2026-12-29-engulfing-candles": {
       "status": "pending",

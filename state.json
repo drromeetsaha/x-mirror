@@ -10,7 +10,7 @@
   },
   "token_checked": "2026-12-30",
   "started_at": "2026-10-25T07:23:00Z",
-  "since_id": "2138260139413316047",
+  "since_id": "2138280881966268481",
   "recap": {
     "week": "2026-W52",
     "done": {
@@ -442,10 +442,15 @@
       "posted_ist": "2026-12-30T13:36+05:30"
     },
     "2026-12-30-fibonacci-ruler": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122151358443358916",
+        "instagram": "https://www.instagram.com/p/Dhk39FdCfmu/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-30T14:32:26+00:00",
+      "posted_ist": "2026-12-30T20:02+05:30"
     },
     "2026-12-31-trendlines-channels-reel": {
       "status": "pending",

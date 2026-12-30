@@ -10,7 +10,7 @@
   },
   "token_checked": "2026-12-30",
   "started_at": "2026-10-25T07:23:00Z",
-  "since_id": "2138101483916931444",
+  "since_id": "2138107730418454755",
   "recap": {
     "week": "2026-W52",
     "done": {
@@ -420,10 +420,15 @@
       "posted_ist": "2026-12-29T20:12+05:30"
     },
     "2026-12-30-averaging-vs-pyramiding-reel": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/reel/1721807409577431",
+        "instagram": "https://www.instagram.com/reel/DhjpI70qSVt/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-30T03:04:09+00:00",
+      "posted_ist": "2026-12-30T08:34+05:30"
     },
     "2026-12-30-macd-parts": {
       "status": "pending",

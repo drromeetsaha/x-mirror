@@ -10,7 +10,7 @@
   },
   "token_checked": "2026-12-30",
   "started_at": "2026-10-25T07:23:00Z",
-  "since_id": "2137964171799232527",
+  "since_id": "2138084388864700742",
   "recap": {
     "week": "2026-W52",
     "done": {
@@ -468,6 +468,24 @@
       "errors": []
     },
     "2027-01-01-head-and-shoulders": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2027-01-02-opening-noise-reel": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2027-01-02-option-chain-columns": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2027-01-02-intraday-vs-delivery": {
       "status": "pending",
       "done": {},
       "attempts": 0,

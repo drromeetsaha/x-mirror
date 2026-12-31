@@ -464,10 +464,15 @@
       "posted_ist": "2026-12-31T08:32+05:30"
     },
     "2026-12-31-flags-pennants": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122151481161358916",
+        "instagram": "https://www.instagram.com/p/DhmwIi0gHJG/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2026-12-31T08:02:35+00:00",
+      "posted_ist": "2026-12-31T13:32+05:30"
     },
     "2026-12-31-triangle-shapes": {
       "status": "pending",

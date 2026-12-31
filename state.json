@@ -505,6 +505,24 @@
       "done": {},
       "attempts": 0,
       "errors": []
+    },
+    "2027-01-03-weekly-vs-daily-reel": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2027-01-03-dividend-ex-date": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2027-01-03-free-float": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
     }
   }
 }

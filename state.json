@@ -10,7 +10,7 @@
   },
   "token_checked": "2027-01-01",
   "started_at": "2026-10-25T07:23:00Z",
-  "since_id": "2138809039069093948",
+  "since_id": "2138830751638639020",
   "recap": {
     "week": "2026-W52",
     "done": {
@@ -486,10 +486,15 @@
       "posted_ist": "2026-12-31T20:02+05:30"
     },
     "2027-01-01-rounded-base-vs-v-reel": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/reel/4672069469735734",
+        "instagram": "https://www.instagram.com/reel/DhoyqvCMv0M/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2027-01-01T03:03:36+00:00",
+      "posted_ist": "2027-01-01T08:33+05:30"
     },
     "2027-01-01-double-top-bottom": {
       "status": "pending",

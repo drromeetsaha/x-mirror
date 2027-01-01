@@ -497,10 +497,15 @@
       "posted_ist": "2027-01-01T08:33+05:30"
     },
     "2027-01-01-double-top-bottom": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122151671877358916",
+        "instagram": "https://www.instagram.com/p/DhpVA7Vj0Da/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2027-01-01T08:03:25+00:00",
+      "posted_ist": "2027-01-01T13:33+05:30"
     },
     "2027-01-01-head-and-shoulders": {
       "status": "pending",

@@ -10,7 +10,7 @@
   },
   "token_checked": "2027-01-02",
   "started_at": "2026-10-25T07:23:00Z",
-  "since_id": "2139199378552451224",
+  "since_id": "2139269032964763957",
   "recap": {
     "week": "2026-W52",
     "done": {
@@ -530,10 +530,15 @@
       "posted_ist": "2027-01-02T08:32+05:30"
     },
     "2027-01-02-option-chain-columns": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122151831207358916",
+        "instagram": "https://www.instagram.com/p/Dhr570blyGA/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2027-01-02T08:04:32+00:00",
+      "posted_ist": "2027-01-02T13:34+05:30"
     },
     "2027-01-02-intraday-vs-delivery": {
       "status": "pending",

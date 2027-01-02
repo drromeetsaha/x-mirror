@@ -541,10 +541,15 @@
       "posted_ist": "2027-01-02T13:34+05:30"
     },
     "2027-01-02-intraday-vs-delivery": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/1199609839893751_122151881043358916",
+        "instagram": "https://www.instagram.com/p/DhsmZqHoF6r/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2027-01-02T14:33:05+00:00",
+      "posted_ist": "2027-01-02T20:03+05:30"
     },
     "2027-01-03-weekly-vs-daily-reel": {
       "status": "pending",

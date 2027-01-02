@@ -571,6 +571,24 @@
       "done": {},
       "attempts": 0,
       "errors": []
+    },
+    "2027-01-05-hidden-correlation-reel": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2027-01-05-cup-and-handle": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
+    },
+    "2027-01-05-accumulation-distribution-phases": {
+      "status": "pending",
+      "done": {},
+      "attempts": 0,
+      "errors": []
     }
   }
 }

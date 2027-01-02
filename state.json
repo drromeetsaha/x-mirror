@@ -519,10 +519,15 @@
       "posted_ist": "2027-01-01T20:02+05:30"
     },
     "2027-01-02-opening-noise-reel": {
-      "status": "pending",
-      "done": {},
+      "status": "posted",
+      "done": {
+        "facebook": "https://www.facebook.com/reel/3739144819599470",
+        "instagram": "https://www.instagram.com/reel/DhrXYDtSNXb/"
+      },
       "attempts": 0,
-      "errors": []
+      "errors": [],
+      "updated": "2027-01-02T03:02:49+00:00",
+      "posted_ist": "2027-01-02T08:32+05:30"
     },
     "2027-01-02-option-chain-columns": {
       "status": "pending",
